@@ -29,6 +29,14 @@
         }
       }
     }
+
+    if (updateHash && typeof global.scrollTo === 'function') {
+      try {
+        global.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (_) {
+        global.scrollTo(0, 0);
+      }
+    }
   }
 
   function resolveInitialView() {

@@ -172,9 +172,26 @@
     this.currentIndex = index;
     this.isTocOpen = false;
     this.renderDynamic();
-    const sheet = this.root.querySelector('.book-page-sheet');
-    if (sheet) {
-      sheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+    const scrollTopNow = () => {
+      if (typeof global.scrollTo === 'function') {
+        try {
+          global.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        } catch (_) {
+          global.scrollTo(0, 0);
+          return;
+        }
+      }
+      if (typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.scrollTop = 0;
+      }
+    };
+
+    if (typeof global.requestAnimationFrame === 'function') {
+      global.requestAnimationFrame(scrollTopNow);
+    } else {
+      scrollTopNow();
     }
   };
 

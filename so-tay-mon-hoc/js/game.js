@@ -2250,6 +2250,21 @@
       renderScenarioColumn();
     }
 
+    function scrollPageTop() {
+      if (typeof global.scrollTo === 'function') {
+        try {
+          global.scrollTo({ top: 0, behavior: 'smooth' });
+          return;
+        } catch (_) {
+          global.scrollTo(0, 0);
+          return;
+        }
+      }
+      if (typeof document !== 'undefined' && document.documentElement) {
+        document.documentElement.scrollTop = 0;
+      }
+    }
+
     function advanceQuestion() {
       if (state.screen !== 'playing' || !state.answered) return;
       if (state.currentIndex < questions.length - 1) {
@@ -2262,6 +2277,8 @@
           if (panel && typeof panel.scrollIntoView === 'function') {
             panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
           }
+        } else {
+          scrollPageTop();
         }
       } else {
         renderSummary();
@@ -2336,13 +2353,7 @@
 
       startStopwatch();
       renderScenarioColumn();
-      if (
-        typeof global.innerWidth === 'number' &&
-        global.innerWidth <= 860 &&
-        typeof containerEl.scrollIntoView === 'function'
-      ) {
-        containerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      scrollPageTop();
     }
 
     function buildSubmissionBannerHtml(snapshot) {
@@ -2580,13 +2591,7 @@
         updateSummaryLeaderboardUI(snapshot);
       });
 
-      if (
-        typeof global.innerWidth === 'number' &&
-        global.innerWidth <= 860 &&
-        typeof containerEl.scrollIntoView === 'function'
-      ) {
-        containerEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }
+      scrollPageTop();
 
       const replayBtn = containerEl.querySelector('#btn-replay-game');
       if (replayBtn) {
