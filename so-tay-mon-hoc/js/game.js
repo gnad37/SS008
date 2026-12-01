@@ -425,7 +425,7 @@
 
   const LEADERBOARD_CONFIG = {
     // Dán URL Firebase Realtime Database vào đây khi triển khai GitHub Pages (hoặc cấu hình trực tiếp trong giao diện)
-    firebaseDatabaseUrl: '',
+    firebaseDatabaseUrl: 'https://ss008-8be5b-default-rtdb.asia-southeast1.firebasedatabase.app',
     storageKey: 'ss008_harmony_leaderboard_v1',
     configKey: 'ss008_firebase_url_override',
     playerSessionKey: 'ss008_current_player_v1'
@@ -1379,6 +1379,14 @@
 
       if (clearLocalBtn) {
         clearLocalBtn.hidden = Boolean(snapshot.firebaseUrl);
+      }
+
+      const hasFixedFirebase = Boolean(normalizeFirebaseUrl(LEADERBOARD_CONFIG.firebaseDatabaseUrl));
+      if (fbToggleBtn) {
+        fbToggleBtn.hidden = hasFixedFirebase;
+      }
+      if (fbDrawer && hasFixedFirebase) {
+        fbDrawer.hidden = true;
       }
 
       if (fbInput && !fbInput.value && snapshot.firebaseUrl) {
